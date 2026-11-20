@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHNOHUB — Заманауи техника мен электроника</title>
+  <meta name="description" content="TECHNOHUB — дыбыс пен заманауи гаджеттердің ресми дүкені. Ноутбуктер, смартфондар, аудио және аксессуарлар.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css?v=20261110-toast4">
+  <link rel="stylesheet" href="commerce.css?v=20261110-toast4">
+</head>
+<body>
+  <a class="skip-link" href="#view-home" onclick="document.querySelector('.page-view.active').focus(); return false;">Мазмұнға өту</a>
+
+  <!-- ==========================================================================
+       Site Header (Dynamic based on active view)
+       ========================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Logo: TECHNOHUB with blue HUB -->
+      <a href="#home" class="logo" onclick="navigateTo('home'); return false;">
+        TECHNO<span class="logo-accent">HUB</span>
+      </a>
+
+<details class="mobile-nav" id="mobileNav"><summary>Мәзір</summary><nav aria-label="Мобильді мәзір">
+        <a href="#home" onclick="filterCategory('all'); return false;">Барлығы</a><a href="#home" onclick="filterCategory('laptops'); return false;">Ноутбуктер</a><a href="#home" onclick="filterCategory('smartphones'); return false;">Смартфондар</a><a href="#home" onclick="filterCategory('audio'); return false;">Аудио</a><a href="#home" onclick="filterCategory('accessories'); return false;">Аксессуарлар</a><a href="#compare">Салыстыру</a><a href="#profile">Жеке кабинет</a><a href="#login">Жүйеге кіру</a></nav></details>
+      <!-- Home Center Navigation -->
+      <nav aria-label="Тауар санаттары" class="header-nav" id="headerNavCenter">
+        <a href="#home" class="header-nav-link active" onclick="filterCategory('all'); return false;">Барлығы</a>
+        <a href="#home" class="header-nav-link" onclick="filterCategory('laptops'); return false;">Ноутбуктер</a>
+        <a href="#home" class="header-nav-link" onclick="filterCategory('smartphones'); return false;">Смартфондар</a>
+        <a href="#home" class="header-nav-link" onclick="filterCategory('audio'); return false;">Аудио</a>
+        <a href="#home" class="header-nav-link" onclick="filterCategory('accessories'); return false;">Аксессуарлар</a>
+      </nav>
+
+      <!-- Home Right Action Pills -->
+      <div class="header-actions" id="headerNavActions">
+        <div id="searchBarInline" class="search-bar-inline" style="display:none;">
+          <input type="text" aria-label="Тауарларды іздеу" id="searchInput" placeholder="Іздеу..." oninput="handleSearch(this.value)">
+        </div>
+
+        <button class="pill-btn" onclick="toggleSearchInput()">
+          <span>Іздеу</span>
+        </button>
+
+        <button class="pill-btn" onclick="navigateTo('compare')">
+          <span>Салыстыру</span>
+        </button>
+
+        <button class="pill-btn" onclick="openCartDrawer()">
+          <span id="cartBtnText">Себет (0)</span>
+        </button>
+
+        <button class="pill-btn" onclick="navigateTo('profile')" title="Жеке кабинет">
+          <span>Кабинет</span>
+        </button>
+      </div>
+
+      <!-- Comparison Page Back Link (Screenshot 4) -->
+      <div hidden id="headerCompareBack" style="display:none;">
+        <a href="#home" class="header-back-link" onclick="navigateTo('home'); return false;">
+          <span>← Каталогқа қайту</span>
+        </a>
+      </div>
+
+      <!-- Profile Page Back Link (Screenshot 3) -->
+      <div hidden id="headerProfileBack" style="display:none;">
+        <a href="#home" class="header-back-link" onclick="navigateTo('home'); return false;">
+          <span>← Басты бетке оралу</span>
+        </a>
+      </div>
+
+      <!-- Login Page Back Link (Screenshot 1) -->
+      <div hidden id="headerLoginBack" style="display:none;">
+        <a href="#home" class="header-back-link" onclick="navigateTo('home'); return false;">
+          <span>← Басты бетке оралу</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       VIEW 1: Home / Catalog Page (Screenshot 2)
+       ========================================================================== -->
+  <main id="view-home" class="page-view active" tabindex="-1">
+    <!-- Hero Banner -->
+    <section class="hero-container container">
+      <div class="hero-box">
+        <div class="hero-text-content">
+          <span class="hero-badge-pill">2026 жаңалығы</span>
+          <h1 class="hero-headline">Жаңа буын дыбыс<br>тәжірибесі</h1>
+          <p class="hero-desc">
+            Белсенді шуды басу функциясы және 40 сағатқа дейінгі автономды жұмыс уақыты бар минималистік сымсыз құлаққаптар.
+          </p>
+          <button class="hero-btn-cta" onclick="openProduct('studio-headphones-pro')">
+            <span>Толығырақ қарау</span>
+          </button>
+        </div>
+
+        <div class="hero-img-card">
+          <img src="assets/products/studio-headphones-pro-4be21d0c06b0.png" alt="Studio Headphones Pro сымсыз құлаққабы">
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Gadgets Section (Танымал гаджеттер) -->
+    <section class="container" id="catalogGridSection">
+      <div class="section-heading"><div><span class="eyebrow">КҮНДЕЛІКТІ ӨМІРГЕ АРНАЛҒАН ТЕХНИКА</span><h2 class="catalog-section-title">Танымал гаджеттер</h2></div><p id="resultCount" class="muted" aria-live="polite"></p></div>
+      <div class="catalog-layout" id="catalogLayout"><details class="filter-panel" open><summary>Сүзгілер</summary><div class="filter-body"><fieldset><legend>Процессор</legend><label class="filter-option"><input type="checkbox" data-filter="Apple M3" onchange="toggleFilter('Apple M3')"><span>Apple M3</span></label><label class="filter-option"><input type="checkbox" data-filter="M3 Max" onchange="toggleFilter('M3 Max')"><span>M3 Max</span></label></fieldset><fieldset><legend>RAM</legend><label class="filter-option"><input type="checkbox" data-filter="16 GB" onchange="toggleFilter('16 GB')"><span>16 GB</span></label><label class="filter-option"><input type="checkbox" data-filter="32 GB" onchange="toggleFilter('32 GB')"><span>32 GB</span></label></fieldset><fieldset><legend>Экран</legend><label class="filter-option"><input type="checkbox" data-filter="OLED" onchange="toggleFilter('OLED')"><span>OLED</span></label><label class="filter-option"><input type="checkbox" data-filter="120Hz" onchange="toggleFilter('120Hz')"><span>120Hz</span></label></fieldset><fieldset><legend>Аудио</legend><label class="filter-option"><input type="checkbox" data-filter="ANC" onchange="toggleFilter('ANC')"><span>ANC</span></label></fieldset><button class="text-button" onclick="clearFilters()">Сүзгілерді тазалау</button></div></details><div class="catalog-results"><div id="activeFilters" class="active-filters"></div><div class="products-grid-3col" id="productsGridContainer"></div></div></div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       VIEW 2: User Profile / Cabinet Page (Screenshot 3)
+       ========================================================================== -->
+  <section id="view-profile" class="page-view" role="main" tabindex="-1">
+    <div class="profile-page-container container">
+      <!-- User Profile Card -->
+      <div class="profile-card">
+        <div class="profile-avatar-circle" id="profileInitials">АБ</div>
+        <div>
+          <h3 class="profile-info-name" id="profileName">Асан Болатов</h3>
+          <p class="profile-info-contact" id="profileContact">+7 (707) 789-00-11 • asan@dev.kk</p>
+        </div>
+      </div>
+
+<p class="demo-note">Демонстрациялық кабинет. Тапсырыстар осы браузерде сақталады.</p><a href="#login" class="header-back-link">Жүйеге кіру →</a>
+      <!-- Current Order Block -->
+      <div>
+        <h1 class="profile-block-title" id="currentOrderTitle">Ағымдағы тапсырыс #48291</h1>
+        <div class="order-box-card">
+          <div class="order-box-top">
+            <span class="order-box-date">Тапсырыс күні: 29 Қыркүйек 2026</span>
+            <span class="order-box-amount">Сомасы: 759 500 ₸</span>
+          </div>
+
+          <div class="order-hairline"></div>
+
+          <div class="order-item-title">
+            MacBook Pro 14 M3 (16GB RAM / 512GB SSD)
+          </div>
+
+          <!-- 4-step Stepper -->
+          <div class="order-stepper-line">
+            <div class="stepper-step active">
+              <div class="stepper-dot"></div>
+              <span>Қабылданды</span>
+            </div>
+            <div class="stepper-step">
+              <div class="stepper-dot"></div>
+              <span>Жинақталуда</span>
+            </div>
+            <div class="stepper-step">
+              <div class="stepper-dot"></div>
+              <span>Жолда</span>
+            </div>
+            <div class="stepper-step">
+              <div class="stepper-dot"></div>
+              <span>Жеткізілді</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+<section class="receipt-section"><h2 class="profile-block-title">Түбіртек</h2><button class="btn-add-cart" onclick="downloadReceipt()">Түбіртекті жүктеу ↓</button></section><section><h2 class="profile-block-title">Тапсырыстар тарихы</h2><div class="order-box-card" id="orderHistory"></div></section>
+      <!-- Tech Garage Block -->
+      <div>
+        <h2 class="profile-block-title">Менің гаджеттерім (Tech Garage)</h2>
+        <div class="garage-box-card">
+          Тіркелген құрылғы: <strong>iPhone 15 Pro</strong> — Аксессуарлар мен қаптамаларға 10% жеңілдік активті!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 3: Comparison Page (Screenshot 4)
+       ========================================================================== -->
+  <section id="view-compare" class="page-view" role="main" tabindex="-1">
+    <div class="compare-page-container container">
+      <div class="compare-header-row">
+        <h1 class="compare-title">Тауарларды салыстыру</h1>
+        <button aria-pressed="true" class="btn-toggle-diff" id="btnToggleDiff" onclick="toggleComparisonHighlight()">
+          <span id="diffToggleLabel">Айырмашылықтарды белгілеу (Қосулы)</span>
+        </button>
+      </div>
+
+      <p id="comparisonScrollHint" class="comparison-scroll-hint">Кестені көлденең сырғытыңыз →</p>
+      <div class="compare-table-card" tabindex="0" role="region" aria-label="Тауарларды салыстыру кестесі" aria-describedby="comparisonScrollHint">
+        <table class="comparison-table">
+          <thead id="comparisonTableHead">
+            <tr>
+              <th>Сипаттама</th>
+              <th>Studio Headphones Pro</th>
+              <th>Air Buds Minimal</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody">
+            <!-- Rendered dynamically with Soft Amber #FEF3C7 diff highlight -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 4: Login / Auth Page (Screenshot 1)
+       ========================================================================== -->
+  <section id="view-login" class="page-view" role="main" tabindex="-1">
+    <div class="login-page-container">
+      <div class="login-card">
+        <div class="login-logo">
+          TECHNO<span class="logo-accent">HUB</span>
+        </div>
+
+        <h2 class="login-title">Жүйеге кіру</h2>
+        <p class="login-subtitle">Телефон нөміріңіз немесе Email арқылы кіріңіз</p>
+
+        <form onsubmit="handleLoginSubmit(event)" novalidate>
+          <div class="login-field">
+            <label class="login-label" for="loginPhoneInput">Телефон нөмірі немесе Email:</label>
+            <input type="text" id="loginPhoneInput" class="login-input" aria-describedby="loginError" placeholder="+7 (707) 789-00-11" value="+7 (707) 789-00-11" required>
+          </div>
+
+          <button type="submit" class="login-btn-primary">
+            <span>Жүйеге кіру →</span>
+          </button>
+        </form>
+
+<p id="loginError" class="form-error" role="alert"></p><p class="demo-note">Демонстрациялық кіру. Нақты аккаунтқа кірмейді.</p>
+        <span class="login-divider">немесе</span>
+
+        <button type="button" class="login-btn-google" onclick="handleGoogleLogin()">
+          <span>Google арқылы кіру</span>
+        </button>
+
+        <div style="margin-top:20px;">
+          <a href="#home" class="header-back-link" onclick="navigateTo('home'); return false;">
+            <span>← Басты бетке оралу</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-product" class="page-view" role="main" tabindex="-1">
+    <div id="productDetail" class="container detail-container"></div>
+  </section>
+
+  <section id="view-cart" class="page-view" role="main" tabindex="-1">
+    <div class="container cart-page-container">
+      <a href="#home" class="header-back-link">← Сатып алуды жалғастыру</a>
+      <h1>Себет</h1>
+      <div class="cart-layout">
+        <div id="cartItemsList" class="cart-items"></div>
+        <aside class="order-summary">
+          <h2>Тапсырыс қорытындысы</h2>
+          <div class="summary-line"><span>Тауарлар сомасы</span><span id="cartSubtotal">0 ₸</span></div>
+          <div class="summary-total"><span>Барлығы</span><strong id="cartTotalPrice">0 ₸</strong></div>
+          <button id="checkoutCartButton" class="hero-btn-cta" onclick="checkoutCart()">Тапсырысты рәсімдеу</button>
+          <p class="demo-note">Демонстрациялық тапсырыс. Төлем алынбайды.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="checkoutDialog" class="checkout-dialog" aria-labelledby="checkoutTitle">
+    <button class="dialog-close" onclick="closeCheckout()" aria-label="Жабу">×</button>
+    <div id="checkoutForm">
+      <h2 id="checkoutTitle">1 басу арқылы жылдам тапсырыс</h2>
+      <div id="checkoutSummary" class="checkout-summary"></div>
+      <form onsubmit="submitCheckout(event)" novalidate>
+        <label class="login-label" for="checkoutPhone">Телефон нөміріңіз</label>
+        <input class="login-input" id="checkoutPhone" type="tel" autocomplete="tel" placeholder="+7 (707) 123-45-67" aria-describedby="checkoutError" required>
+        <p id="checkoutError" class="form-error" role="alert"></p>
+        <button class="hero-btn-cta" type="submit">Тапсырысты растау</button>
+        <p id="checkoutProgress" class="ux-progress" role="status" hidden>Тапсырыс сақталуда. Растауды күтіңіз; қайта жіберу уақытша өшірілген.</p>
+        <p class="demo-note">Демонстрациялық тапсырыс осы браузерде сақталады.</p>
+      </form>
+    </div>
+    <div id="checkoutSuccess" hidden role="status">
+      <span class="success-mark">✓</span>
+      <h2 id="successOrderNumber">Тапсырыс қабылданды</h2>
+      <p>Тапсырысты жеке кабинеттен көре аласыз.</p>
+      <button class="hero-btn-cta" onclick="closeCheckout(); navigateTo('profile')">Тапсырысты көру</button>
+    </div>
+  </dialog>
+
+  <dialog id="actionDialog" class="checkout-dialog" aria-labelledby="actionTitle" aria-describedby="actionMessage">
+    <h2 id="actionTitle"></h2><p id="actionMessage"></p>
+    <div class="ux-actions"><button id="actionCancel" class="btn-add-cart" type="button">Себетте қалдыру</button><button id="actionConfirm" class="hero-btn-cta ux-danger" type="button">Себеттен алып тастау</button></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="#home">TECHNO<span class="logo-accent">HUB</span></a>
+      <p>Технология. Артық ештеңесіз.</p>
+      <a href="seller/index.html">Сатушы кабинеті →</a>
+      <a href="admin/index.html">Әкімші кабинеті (үлгі) →</a>
+      <span>© 2026 TechnoHub</span>
+    </div>
+  </footer>
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+  <!-- Script (CORS-safe for file:/// and HTTP) -->
+  <script src="bundle.js?v=20261110-toast4"></script>
+</body>
+</html>
